@@ -7,9 +7,9 @@ ENV DJANGO_DB_ENGINE=postgresql
 
 WORKDIR /app
 
-RUN groupadd --system app \
-    && useradd --system --gid app --create-home app \
-    && mkdir -p /data /app/staticfiles /app/media \
+RUN groupadd --system app
+    && useradd --system --gid app --create-home app
+    && mkdir -p /data /app/staticfiles /app/media
     && chown -R app:app /data /app/staticfiles /app/media
 
 COPY requirements.txt ./
@@ -26,4 +26,4 @@ EXPOSE 8000
 
 ENTRYPOINT ["sh", "/app/entrypoint.sh"]
 
-CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "1", "--access-logfile", "-", "--error-logfile", "-"]
+CMD ["sh", "-c", "gunicorn config.wsgi:application --bind 0.0.0.0:${PORT:-8000} --workers 1 --access-logfile - --error-logfile -"]
