@@ -7,9 +7,9 @@ ENV DJANGO_DB_ENGINE=postgresql
 
 WORKDIR /app
 
-RUN groupadd --system app
-    && useradd --system --gid app --create-home app
-    && mkdir -p /data /app/staticfiles /app/media
+RUN groupadd --system app \
+    && useradd --system --gid app --create-home app \
+    && mkdir -p /data /app/staticfiles /app/media \
     && chown -R app:app /data /app/staticfiles /app/media
 
 COPY requirements.txt ./
