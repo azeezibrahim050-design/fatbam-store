@@ -47,9 +47,12 @@ Image sources, photographers, and license details are listed in
 Set `DJANGO_DEBUG=False`, a unique `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`,
 and `DJANGO_CSRF_TRUSTED_ORIGINS` in the deployment environment. HTTPS redirect,
 secure session/CSRF cookies, and HSTS are enabled when debug mode is disabled.
-Set `DJANGO_DB_NAME` to use a different SQLite file for local or single-instance
-deployments. Run `python manage.py migrate` and `python manage.py collectstatic`
-as part of deployment.
+Local development defaults to SQLite; set `DJANGO_DB_ENGINE=postgresql` and
+provide `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, and `POSTGRES_HOST`
+to use PostgreSQL. `POSTGRES_PORT` defaults to `5432`. For local or
+single-instance SQLite deployments, `DJANGO_DB_NAME` selects the database file.
+Docker images collect static files during build and automatically apply
+migrations whenever the container starts.
 
 Before accepting real customer payments, configure a production database and
 persistent media storage, connect a payment provider, and define
@@ -62,24 +65,19 @@ payment workflow is configured.
 ### Docker
 
 Build and run the production image with Docker. Provide the required Django
-settings through a deployment environment file (do not bake secrets into the
-image), and keep the SQLite database and uploaded media on persistent,
-writable volumes:
+and PostgreSQL settings through a deployment environment file (do not bake
+secrets into the image). The PostgreSQL host must be reachable from the
+container, such as on the same Docker network. Keep uploaded media on a
+persistent, writable volume:
 
 ```sh
 docker build -t fatbam-store .
-docker run --rm --env-file .env \
-  -v fatbam-data:/data \
-  -v fatbam-media:/app/media \
-  fatbam-store python manage.py migrate
 docker run --rm -p 8000:8000 --env-file .env \
-  -v fatbam-data:/data \
   -v fatbam-media:/app/media \
   fatbam-store
 ```
 
-The `.env` file should set `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, and
-`DJANGO_CSRF_TRUSTED_ORIGINS`. The image collects static files during build and
-serves them with WhiteNoise. SQLite is suitable only for a single-instance
-deployment; use a production database and external persistent media storage
-before scaling across multiple instances.
+The `.env` file should set `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`,
+`DJANGO_CSRF_TRUSTED_ORIGINS`, `POSTGRES_DB`, `POSTGRES_USER`,
+`POSTGRES_PASSWORD`, and `POSTGRES_HOST`. The image runs migrations before
+starting Gunicorn and serves collected static files with WhiteNoise.
