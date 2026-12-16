@@ -97,43 +97,19 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DB_ENGINE = os.getenv('DJANGO_DB_ENGINE', 'sqlite').lower()
-if DB_ENGINE == 'postgresql':
-    required_postgres_settings = {
-        'POSTGRES_DB': os.getenv('POSTGRES_DB'),
-        'POSTGRES_USER': os.getenv('POSTGRES_USER'),
-        'POSTGRES_PASSWORD': os.getenv('POSTGRES_PASSWORD'),
-        'POSTGRES_HOST': os.getenv('POSTGRES_HOST'),
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': os.getenv('POSTGRES_DB'),
+        'USER': os.getenv('POSTGRES_USER'),
+        'PASSWORD': os.getenv('POSTGRES_PASSWORD'),
+        'HOST': os.getenv('POSTGRES_HOST'),
+        'PORT': os.getenv('POSTGRES_PORT', '5432'),
+        'OPTIONS': {
+            'sslmode': 'require',
+        },
     }
-    missing_postgres_settings = [
-        name for name, value in required_postgres_settings.items() if not value
-    ]
-    if missing_postgres_settings:
-        raise ImproperlyConfigured(
-            'Set the following PostgreSQL environment variables: '
-            + ', '.join(missing_postgres_settings)
-        )
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.postgresql',
-            'NAME': required_postgres_settings['POSTGRES_DB'],
-            'USER': required_postgres_settings['POSTGRES_USER'],
-            'PASSWORD': required_postgres_settings['POSTGRES_PASSWORD'],
-            'HOST': required_postgres_settings['POSTGRES_HOST'],
-            'PORT': os.getenv('POSTGRES_PORT', '5432'),
-        }
-    }
-elif DB_ENGINE == 'sqlite':
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': os.getenv('DJANGO_DB_NAME', str(BASE_DIR / 'db.sqlite3')),
-        }
-    }
-else:
-    raise ImproperlyConfigured(
-        'DJANGO_DB_ENGINE must be either "sqlite" or "postgresql".'
-    )
+}
 
 
 # Password validation
