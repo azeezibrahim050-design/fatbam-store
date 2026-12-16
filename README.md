@@ -58,3 +58,28 @@ automated fulfilment are intentionally not configured in this project yet.
 Checkout is disabled by default when `DJANGO_DEBUG=False`; do not enable
 `DJANGO_CHECKOUT_ENABLED` until a payment provider or an explicit offline
 payment workflow is configured.
+
+### Docker
+
+Build and run the production image with Docker. Provide the required Django
+settings through a deployment environment file (do not bake secrets into the
+image), and keep the SQLite database and uploaded media on persistent,
+writable volumes:
+
+```sh
+docker build -t fatbam-store .
+docker run --rm --env-file .env \
+  -v fatbam-data:/data \
+  -v fatbam-media:/app/media \
+  fatbam-store python manage.py migrate
+docker run --rm -p 8000:8000 --env-file .env \
+  -v fatbam-data:/data \
+  -v fatbam-media:/app/media \
+  fatbam-store
+```
+
+The `.env` file should set `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, and
+`DJANGO_CSRF_TRUSTED_ORIGINS`. The image collects static files during build and
+serves them with WhiteNoise. SQLite is suitable only for a single-instance
+deployment; use a production database and external persistent media storage
+before scaling across multiple instances.
