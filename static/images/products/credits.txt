@@ -1,0 +1,116 @@
+These photos are used under the licenses below. Each file links to its source
+page, where the photographer and complete license terms are credited.
+
+rice-market.webp
+Source: https://commons.wikimedia.org/wiki/File:Sacks_of_rice_and_jerrycans_of_cooking_oil_at_a_Nigerian_market_stall.jpg
+Photographer: Johnnybam
+License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+
+beans-market.webp
+Source: https://commons.wikimedia.org/wiki/File:Varieties_of_Beans_at_Bakin_Dogo_market_Kaduna_01.jpg
+Photographer: Weyham
+License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+
+garri.webp
+Source: https://commons.wikimedia.org/wiki/File:Garri_also_called_cassava_flakes.jpg
+Photographer: Sman099
+License: CC0 (https://creativecommons.org/publicdomain/zero/1.0/)
+
+yam-flour.webp
+Source: https://commons.wikimedia.org/wiki/File:Elubo_traders.jpg
+Photographer: Ayodele Adeniji
+License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+
+spaghetti.webp
+Source: https://commons.wikimedia.org/wiki/File:Drying_Spaghetti_in_Gragnano.jpg
+License: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/)
+
+palm-oil.webp
+Source: https://commons.wikimedia.org/wiki/File:Palm_oil_production_Ondo.jpg
+Photographer: Ei'eke
+License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+
+seasoning-cube.webp
+Source: https://commons.wikimedia.org/wiki/File:Maggi_Seasoning_Cube.jpg
+Photographer: Marwan Bello
+License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+
+market-shelf.webp
+Source: https://commons.wikimedia.org/wiki/File:Metal_display_rack_of_garri,_bottled_oils,_spices,_and_seasoning_jars_at_a_Nigerian.jpg
+Photographer: Johnnybam
+License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+
+nigerian-rice.webp
+Source: https://commons.wikimedia.org/wiki/File:Jollof_rice_and_plantain.jpg
+Photographer: Lyndadelz
+License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+
+The following product images are from Konga Nigeria product listings. The user
+confirmed authorization to reuse these images. They were converted to square
+600x600 WebP files for the storefront.
+
+maggi.webp - Maggi Star Cube - 4g X 100 Cubes
+https://www-konga-com-res.cloudinary.com/image/upload/media/catalog/product/Q/A/232819_1719704068.jpg
+
+custard.webp - Custard Powder Vanilla Flavor - 400g
+https://www-konga-com-res.cloudinary.com/image/upload/media/catalog/product/Z/V/248593_1790525774.jpg
+
+cameroon-pepper.webp - Grinded Cameroon Pepper - 100g
+https://www-konga-com-res.cloudinary.com/image/upload/media/catalog/product/V/F/245094_1784029364.jpg
+
+iru.webp - Dried Locust Beans - 250g
+https://www-konga-com-res.cloudinary.com/image/upload/media/catalog/product/I/P/245094_1760371835.jpg
+
+ogbono.webp - Ogbono Seed - Irvingia Gabonensis - 200g
+https://www-konga-com-res.cloudinary.com/image/upload/media/catalog/product/B/L/214680_1694982593.jpg
+
+egusi.webp - Melon Seeds - Egusi - 1kg
+https://www-konga-com-res.cloudinary.com/image/upload/media/catalog/product/W/S/214680_1694980558.jpg
+
+stockfish.webp - Premium Dried Stock Fish - 2.5kg
+https://www-konga-com-res.cloudinary.com/image/upload/media/catalog/product/S/N/182332_1783873963.jpg
+
+vegetable-oil.webp - BTF Edible Soyabean Oil - 4L
+https://www-konga-com-res.cloudinary.com/image/upload/media/catalog/product/E/T/245680_1764583768.jpg
+
+groundnut-oil.webp - Cold Pressed Peanut Oil - 1 Liter
+https://www-konga-com-res.cloudinary.com/image/upload/media/catalog/product/T/M/207698_1730941818.jpg
+
+palm-oil.webp - BTF Edible Palm Olein Oil - 5L
+https://www-konga-com-res.cloudinary.com/image/upload/media/catalog/product/Q/L/245680_1764662242.jpg
+
+macaroni.webp - Golden Penny Pasta Macaroni - 500g
+https://www-konga-com-res.cloudinary.com/image/upload/media/catalog/product/P/G/245903_1788783335.jpg
+
+spaghetti.webp - Pasta Spaghetti - 500g
+https://www-konga-com-res.cloudinary.com/image/upload/media/catalog/product/R/Q/253000_1797148257.jpg
+
+elubo.webp - Yam Flour - Elubo - 2kg
+https://www-konga-com-res.cloudinary.com/image/upload/media/catalog/product/U/T/149887_1755293330.jpg
+
+wheat-flour.webp - Honeywell Whole Wheat Meal - 1kg
+https://www-konga-com-res.cloudinary.com/image/upload/media/catalog/product/V/L/225603_1784189266.jpg
+
+semovita.webp - Semovita - 1kg
+https://www-konga-com-res.cloudinary.com/image/upload/media/catalog/product/Z/N/173327_1778897067.jpg
+
+poundo-yam.webp - Poundo Yam Flour - 0.9kg
+https://www-konga-com-res.cloudinary.com/image/upload/media/catalog/product/U/T/210499_1685191411.jpg
+
+yellow-garri.webp - Yellow Garri - 5kg
+https://www-konga-com-res.cloudinary.com/image/upload/media/catalog/product/V/Q/249491_1784049489.jpg
+
+white-garri.webp - Nutragold Premium White Garri - 5kg
+https://www-konga-com-res.cloudinary.com/image/upload/media/catalog/product/J/Y/246471_1766241837.jpg
+
+brown-beans.webp - Honey Beans - 1kg
+https://www-konga-com-res.cloudinary.com/image/upload/media/catalog/product/N/U/240906_1788963326.jpg
+
+ofada-rice.webp - Ofada Rice - 5kg
+https://www-konga-com-res.cloudinary.com/image/upload/media/catalog/product/Q/Z/237214_1734624053.jpg
+
+parboiled-rice.webp - Tilda Parboiled Long Grain Rice - 6.8kg
+https://www-konga-com-res.cloudinary.com/image/upload/media/catalog/product/D/X/239924_1789654837.jpg
+
+long-grain-rice.webp - Tilda Long Grain Rice - 10kg
+https://www-konga-com-res.cloudinary.com/image/upload/media/catalog/product/Z/V/240143_1759818633.jpg

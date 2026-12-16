@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}{{ page_title }} | Fatbam Store{% endblock %}
+{% block content %}
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow">Seller workspace</span>
+            <h1>{{ page_title }}</h1>
+            <p>Clear details and good photos help customers buy with confidence.</p>
+        </div>
+        <a class="button button-secondary" href="{% url 'inventory' %}">Back to products</a>
+    </div>
+    <section class="panel">
+        {% if product %}
+            <h2>Current photos</h2>
+            <div class="upload-list">
+                {% for image in product.images.all %}
+                    <div class="upload-item">
+                        <img src="{{ image.image.url }}" alt="{{ image.alt_text|default:product.name }}">
+                        <form method="post" action="{% url 'delete_product_image' image.id %}">
+                            {% csrf_token %}
+                            <button class="button button-danger button-small" type="submit">Remove photo</button>
+                        </form>
+                    </div>
+                {% empty %}
+                    <p class="muted">No photos uploaded yet.</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {% if form.non_field_errors %}<div class="form-error">{{ form.non_field_errors }}</div>{% endif %}
+            {% for field in form %}
+                <div class="field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}<p class="field-help">{{ field.help_text }}</p>{% endif %}
+                    {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                </div>
+            {% endfor %}
+            {% for field in image_form %}
+                <div class="field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}<p class="field-help">{{ field.help_text }}</p>{% endif %}
+                    {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                </div>
+            {% endfor %}
+            <button class="button" type="submit">Save product</button>
+        </form>
+    </section>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Your cart | Fatbam Store{% endblock %}
+{% block content %}
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow">Your selections</span>
+            <h1>Shopping cart</h1>
+            <p>Review quantities and totals before checkout.</p>
+        </div>
+        <a class="button button-secondary" href="{% url 'product_list' %}">Continue shopping</a>
+    </div>
+    {% if cart_items %}
+        <div class="detail-layout">
+            <section class="panel table-wrap">
+                <table>
+                    <thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th></th></tr></thead>
+                    <tbody>
+                        {% for item in cart_items %}
+                            <tr>
+                                <td><a href="{% url 'get_product' item.product.id %}">{{ item.product.name }}</a></td>
+                                <td>₦{{ item.product.price|floatformat:2 }}</td>
+                                <td>
+                                    <form method="post" action="{% url 'update_cart' item.product.id %}" class="table-actions">
+                                        {% csrf_token %}
+                                        <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.product.stock }}" aria-label="Quantity for {{ item.product.name }}" style="width:82px;padding:8px">
+                                        <button class="button button-secondary button-small" type="submit">Update</button>
+                                    </form>
+                                </td>
+                                <td>₦{{ item.subtotal|floatformat:2 }}</td>
+                                <td>
+                                    <form method="post" action="{% url 'remove_from_cart' item.product.id %}">
+                                        {% csrf_token %}
+                                        <button class="button button-danger button-small" type="submit">Remove</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </section>
+            <aside class="panel">
+                <span class="eyebrow">Summary</span>
+                <h2>Order total</h2>
+                <p class="detail-price">₦{{ total|floatformat:2 }}</p>
+                <p class="muted">Delivery options are confirmed during checkout.</p>
+                {% if checkout_enabled %}
+                    <a class="button" href="{% url 'checkout' %}">Continue to checkout</a>
+                {% else %}
+                    <p class="notice">Checkout is temporarily unavailable while payment is configured.</p>
+                {% endif %}
+            </aside>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h2>Your cart is empty</h2>
+            <p>Explore the shop and add something useful.</p>
+            <a class="button" href="{% url 'product_list' %}">Browse products</a>
+        </div>
+    {% endif %}
+{% endblock %}

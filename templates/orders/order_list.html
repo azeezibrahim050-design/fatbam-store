@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Orders | Fatbam Store{% endblock %}
+{% block content %}
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow">{% if is_vendor %}Vendor workspace{% elif is_admin %}Marketplace admin{% else %}Your account{% endif %}</span>
+            <h1>{% if is_vendor %}Related orders{% else %}Orders{% endif %}</h1>
+            <p>{% if is_vendor %}Only order lines containing your products are shown.{% else %}A record of marketplace orders and their progress.{% endif %}</p>
+        </div>
+        {% if not is_vendor and not is_admin %}<a class="button button-secondary" href="{% url 'product_list' %}">Shop products</a>{% endif %}
+    </div>
+    <section class="panel table-wrap">
+        <table>
+            <thead>
+                <tr><th>Order</th><th>{% if is_vendor %}Your items{% else %}Items{% endif %}</th>{% if is_admin %}<th>Customer</th>{% endif %}<th>Date</th><th>Status</th><th>{% if is_vendor %}Your subtotal{% else %}Total{% endif %}</th></tr>
+            </thead>
+            <tbody>
+                {% for row in order_rows %}
+                    <tr>
+                        <td>#{{ row.order.id }}</td>
+                        <td>
+                            {% for item in row.items %}
+                                {{ item.product.name }} × {{ item.quantity }}{% if not forloop.last %}<br>{% endif %}
+                            {% endfor %}
+                        </td>
+                        {% if is_admin %}<td>{{ row.order.customer.email }}</td>{% endif %}
+                        <td>{{ row.order.created_at|date:"j M Y" }}</td>
+                        <td><span class="pill">{{ row.order.get_status_display }}</span></td>
+                        <td>₦{{ row.subtotal|floatformat:2 }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="{% if is_admin %}6{% else %}5{% endif %}">
+                        <div class="empty-state"><h2>No orders yet</h2><p>Orders will appear here when available.</p></div>
+                    </td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+{% endblock %}

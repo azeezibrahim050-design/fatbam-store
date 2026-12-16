@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Shop | Fatbam Store{% endblock %}
+{% block content %}
+    <section class="shop-hero">
+        <div class="shop-hero-copy">
+            <span class="eyebrow">Your neighbourhood pantry</span>
+            <h1>Good food.<br><span>Right at home.</span></h1>
+            <p>Shop the Nigerian staples you love, carefully picked from trusted local sellers.</p>
+            <a class="button" href="#products">Shop pantry favourites <span aria-hidden="true">→</span></a>
+            <div class="hero-promises">
+                <span>Made for everyday meals</span>
+                <span>Local favourites</span>
+            </div>
+            {% if user.is_authenticated and user.role == 'VENDOR' and not user.vendor_approved %}
+                <p class="notice shop-notice">Your seller application is being reviewed. You can explore the shop while you wait.</p>
+            {% elif not user.is_authenticated %}
+                <a class="hero-join" href="{% url 'register' %}">Become part of our marketplace <span aria-hidden="true">↗</span></a>
+            {% endif %}
+        </div>
+        <div class="shop-hero-photo">
+            <img src="{% static 'images/products/nigerian-rice.webp' %}" alt="Nigerian jollof rice served with plantain">
+            <span class="photo-caption"><span aria-hidden="true">●</span> A taste of home</span>
+        </div>
+    </section>
+
+    <section class="shop-catalog" id="products" aria-labelledby="catalog-title">
+        <div class="catalog-heading">
+            <div>
+            <span class="eyebrow">The collection</span>
+                <h2 id="catalog-title">Pantry favourites</h2>
+                <p>Everyday Nigerian foodstuff, all in one place.</p>
+            </div>
+            <span class="catalog-count">{{ products|length }} products</span>
+        </div>
+
+        <form class="catalog-tools" method="get" role="search">
+            <label class="catalog-search">
+                <span class="search-icon" aria-hidden="true"></span>
+                <input type="search" name="q" value="{{ search_query }}" placeholder="Search rice, garri, palm oil..." aria-label="Search products">
+            </label>
+            <select name="category" aria-label="Filter by category">
+                <option value="">All categories</option>
+                {% for value, label in category_choices %}
+                    <option value="{{ value }}" {% if selected_category == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+            <button class="button" type="submit">Search</button>
+        </form>
+
+        <nav class="category-chips" aria-label="Shop by category">
+            <a class="{% if not selected_category %}is-active{% endif %}" href="{% url 'product_list' %}">All products</a>
+            {% for value, label in category_choices %}
+                <a class="{% if selected_category == value %}is-active{% endif %}" href="?category={{ value|urlencode }}{% if search_query %}&amp;q={{ search_query|urlencode }}{% endif %}">{{ label }}</a>
+            {% endfor %}
+        </nav>
+
+        <div class="catalog-grid" aria-label="Products">
+        {% for product in products %}
+            <article class="product-card">
+                <a class="product-card-image" href="{% url 'get_product' product.id %}" aria-label="View {{ product.name }}">
+                    {% with image=product.primary_image %}
+                        {% if image %}
+                            <img class="product-photo" src="{{ image.image.url }}" alt="{{ image.alt_text|default:product.name }}" loading="lazy" decoding="async">
+                        {% else %}
+                            <img class="product-photo" src="{% static product.storefront_image_url %}" alt="{{ product.storefront_image_alt }}" loading="lazy" decoding="async">
+                        {% endif %}
+                    {% endwith %}
+                    <span class="product-category">{{ product.get_category_display|default:"Pantry" }}</span>
+                </a>
+                <div class="product-info">
+                    <h3><a href="{% url 'get_product' product.id %}">{{ product.name }}</a></h3>
+                    <p class="product-description">{{ product.description|truncatewords:12 }}</p>
+                    <div class="product-buy-row">
+                        <span class="product-price">₦{{ product.price|floatformat:"-2g" }}</span>
+                    {% if user.is_authenticated and user.role == 'CUSTOMER' and product.stock > 0 and product.available %}
+                        <form method="post" action="{% url 'add_to_cart' product.id %}" class="product-actions">
+                            {% csrf_token %}
+                            <button class="add-to-cart" type="submit" aria-label="Add {{ product.name }} to cart"><span aria-hidden="true">+</span></button>
+                        </form>
+                    {% endif %}
+                    </div>
+                </div>
+            </article>
+        {% empty %}
+            <div class="empty-state">
+                <h2>No products found</h2>
+                <p>Try another search or category.</p>
+                <a href="{% url 'product_list' %}">Clear filters</a>
+            </div>
+        {% endfor %}
+        </div>
+    </section>
+{% endblock %}

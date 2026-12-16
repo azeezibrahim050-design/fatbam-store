@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Product management | Fatbam Store{% endblock %}
+{% block content %}
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow">{% if user.is_marketplace_admin %}Marketplace admin{% else %}Seller workspace{% endif %}</span>
+            <h1>Product management</h1>
+            <p>Keep your listings and stock details up to date.</p>
+        </div>
+        {% if can_sell %}
+            <a class="button" href="{% url 'create_product' %}">Add a product</a>
+        {% endif %}
+    </div>
+
+    {% if not can_sell %}
+        <div class="notice">
+            Your vendor account is awaiting approval. You can review your products, but you cannot publish or edit listings yet.
+        </div>
+    {% endif %}
+
+    <section class="panel table-wrap">
+        <table>
+            <thead>
+                <tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Visibility</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                    <tr>
+                        <td>
+                            <strong>{{ product.name }}</strong>
+                            {% if user.is_marketplace_admin and product.vendor %}<br><span class="muted">{{ product.vendor.email }}</span>{% endif %}
+                        </td>
+                        <td>{{ product.get_category_display|default:"Uncategorized" }}</td>
+                        <td>₦{{ product.price|floatformat:2 }}</td>
+                        <td>{{ product.stock }}</td>
+                        <td>{% if product.available and product.stock %}<span class="pill">Visible</span>{% else %}<span class="pill">Hidden</span>{% endif %}</td>
+                        <td>
+                            {% if can_sell %}
+                                <div class="table-actions">
+                                    <a class="button button-secondary button-small" href="{% url 'update_product' product.id %}">Edit</a>
+                                    {% if product.available %}
+                                        <form method="post" action="{% url 'delete_product' product.id %}">
+                                            {% csrf_token %}
+                                            <button class="button button-danger button-small" type="submit">Hide</button>
+                                        </form>
+                                    {% endif %}
+                                </div>
+                            {% else %}
+                                <a href="{% url 'get_product' product.id %}">View</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="6"><div class="empty-state"><h2>No listings yet</h2><p>Your products will appear here after you add them.</p></div></td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+{% endblock %}

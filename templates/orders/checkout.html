@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Checkout | Fatbam Store{% endblock %}
+{% block content %}
+    <div class="page-heading">
+        <div><span class="eyebrow">Almost there</span><h1>Checkout</h1><p>Confirm your items and delivery details.</p></div>
+        <a class="button button-secondary" href="{% url 'cart' %}">Back to cart</a>
+    </div>
+    <div class="detail-layout">
+        <section class="panel">
+            <h2>Delivery details</h2>
+            <form method="post">
+                {% csrf_token %}
+                <div class="field">
+                    <label for="delivery_address">Delivery address</label>
+                    <textarea id="delivery_address" name="delivery_address" rows="4" required autocomplete="street-address">{{ request.POST.delivery_address }}</textarea>
+                </div>
+                <button class="button" type="submit">Place order · ₦{{ total|floatformat:2 }}</button>
+            </form>
+        </section>
+        <aside class="panel">
+            <h2>Order summary</h2>
+            {% for item in cart_items %}
+                <p>{{ item.product.name }} × {{ item.quantity }} <strong>₦{{ item.subtotal|floatformat:2 }}</strong></p>
+            {% endfor %}
+            <hr>
+            <p class="detail-price">₦{{ total|floatformat:2 }}</p>
+        </aside>
+    </div>
+{% endblock %}

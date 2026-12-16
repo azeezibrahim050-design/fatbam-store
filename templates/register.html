@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Create account | Fatbam Store{% endblock %}
+{% block content %}
+    <div class="auth-layout">
+        <section class="auth-intro">
+            <span class="eyebrow" style="color:#f5c779">Fatbam marketplace</span>
+            <h1>Good things start here.</h1>
+            <p>Create a customer account to shop, or apply as a vendor and bring your products to a wider community.</p>
+            <p>Vendor accounts are reviewed by our marketplace team before listings go live.</p>
+        </section>
+        <section class="auth-card">
+            <h2>Create your account</h2>
+            <p class="muted">A few details and you're ready to get started.</p>
+            {% if form.non_field_errors %}<div class="form-error">{{ form.non_field_errors }}</div>{% endif %}
+            <form method="post" action="{% url 'register' %}">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="field">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}<p class="field-help">{{ field.help_text }}</p>{% endif %}
+                        {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                    </div>
+                {% endfor %}
+                <button class="button" type="submit">Create account</button>
+            </form>
+            <p class="auth-links">Already have an account? <a href="{% url 'login' %}">Sign in</a></p>
+        </section>
+    </div>
+{% endblock %}

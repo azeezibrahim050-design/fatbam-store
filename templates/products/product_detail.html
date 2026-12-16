@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ product.name }} | Fatbam Store{% endblock %}
+{% block content %}
+    <p><a href="{% url 'product_list' %}">← Back to shop</a></p>
+    <section class="detail-layout">
+        <div>
+            {% with image=product.primary_image %}
+                {% if image %}
+                    <img class="gallery-main" src="{{ image.image.url }}" alt="{{ image.alt_text|default:product.name }}">
+                {% else %}
+                    <img class="gallery-main" src="{% static product.storefront_image_url %}" alt="{{ product.storefront_image_alt }}">
+                {% endif %}
+            {% endwith %}
+            {% if product.images.count > 1 %}
+                <div class="gallery-thumbs" aria-label="More product photos">
+                    {% for image in product.images.all %}
+                        <img src="{{ image.image.url }}" alt="{{ image.alt_text|default:product.name }}">
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+        <div class="detail-copy">
+            <span class="pill">{{ product.get_category_display|default:"Everyday goods" }}</span>
+            <h1>{{ product.name }}</h1>
+            {% if product.vendor %}<p class="muted">Sold by {{ product.vendor.first_name|default:product.vendor.username }}</p>{% endif %}
+            <p class="detail-price">₦{{ product.price|floatformat:"-2g" }}</p>
+            <p class="detail-description">{{ product.description }}</p>
+            <p class="muted">{% if product.stock > 0 %}{{ product.stock }} in stock{% else %}Currently out of stock{% endif %}</p>
+            {% if user.is_authenticated and user.role == 'CUSTOMER' and product.stock > 0 and product.available %}
+                <form method="post" action="{% url 'add_to_cart' product.id %}">
+                    {% csrf_token %}
+                    <button class="button" type="submit">Add to cart</button>
+                </form>
+            {% elif not user.is_authenticated and product.stock > 0 %}
+                <a class="button" href="{% url 'login' %}">Sign in to shop</a>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

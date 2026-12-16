@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | Fatbam Store{% endblock %}
+{% block content %}
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow">
+                {% if is_admin %}Marketplace administration{% elif is_vendor %}Vendor workspace{% else %}Customer account{% endif %}
+            </span>
+            <h1>Welcome, {{ user.first_name|default:user.email }}</h1>
+            <p>Here are the things you can manage from your account.</p>
+        </div>
+        {% if is_vendor and user.vendor_approved %}
+            <a class="button" href="{% url 'create_product' %}">Add a product</a>
+        {% elif is_customer %}
+            <a class="button" href="{% url 'product_list' %}">Browse the shop</a>
+        {% endif %}
+    </div>
+
+    {% if is_vendor and not user.vendor_approved %}
+        <div class="notice">
+            Your vendor application is under review. You can browse products and prepare your account; listing changes will be available after approval.
+        </div>
+    {% endif %}
+
+    <section class="stats">
+        {% if is_admin %}
+            <article class="stat-card"><p>Products</p><strong>{{ product_count }}</strong></article>
+            <article class="stat-card"><p>Orders</p><strong>{{ order_count }}</strong></article>
+            <article class="stat-card"><p>Customers</p><strong>{{ customer_count }}</strong></article>
+            <article class="stat-card"><p>Vendors awaiting review</p><strong>{{ pending_vendors }}</strong></article>
+        {% elif is_vendor %}
+            <article class="stat-card"><p>Your products</p><strong>{{ product_count }}</strong></article>
+            <article class="stat-card"><p>Orders containing your products</p><strong>{{ order_count }}</strong></article>
+        {% else %}
+            <article class="stat-card"><p>Your orders</p><strong>{{ order_count }}</strong></article>
+        {% endif %}
+    </section>
+
+    {% if is_admin %}
+        <section class="panel">
+            <h2>Vendor applications</h2>
+            {% for vendor in vendors_waiting %}
+                <div class="table-actions">
+                    <span>{{ vendor.first_name }} {{ vendor.last_name }} · {{ vendor.email }}</span>
+                    <form method="post" action="{% url 'approve_vendor' vendor.id %}">
+                        {% csrf_token %}
+                        <button class="button button-small" type="submit">Approve</button>
+                    </form>
+                </div>
+            {% empty %}
+                <p class="muted">No vendor applications need review.</p>
+            {% endfor %}
+            <a class="button button-secondary" href="/admin/accounts/customuser/">Manage accounts</a>
+        </section>
+    {% elif is_vendor %}
+        <section class="panel">
+            <h2>Your selling tools</h2>
+            <p class="muted">Manage only the products associated with your vendor account.</p>
+            <a class="button button-secondary" href="{% url 'inventory' %}">Manage products</a>
+            <a class="button button-secondary" href="{% url 'order_list' %}">View related orders</a>
+        </section>
+    {% else %}
+        <section class="panel">
+            <h2>Ready to find something?</h2>
+            <p class="muted">Browse the latest products and keep track of your purchases here.</p>
+            <a class="button button-secondary" href="{% url 'order_list' %}">View your orders</a>
+        </section>
+    {% endif %}
+{% endblock %}

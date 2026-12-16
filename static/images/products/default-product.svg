@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-labelledby="title description">
+  <title id="title">Product photo coming soon</title>
+  <desc id="description">A simple grocery basket illustration used until a product photograph is supplied.</desc>
+  <rect width="600" height="600" fill="#f3f5ef"/>
+  <circle cx="300" cy="265" r="155" fill="#e7eee4"/>
+  <path d="M174 274h252l-24 154H198z" fill="#1f633e"/>
+  <path d="m222 274 40-94m116 94-40-94" fill="none" stroke="#1f633e" stroke-linecap="round" stroke-width="18"/>
+  <path d="m215 310 198 0m-183 49 169 0m-156 48 143 0" fill="none" stroke="#d7e5d9" stroke-linecap="round" stroke-width="12"/>
+  <circle cx="255" cy="225" r="28" fill="#f4a340"/>
+  <circle cx="303" cy="208" r="30" fill="#cf7a3d"/>
+  <circle cx="349" cy="229" r="27" fill="#dfb84b"/>
+  <text x="300" y="492" fill="#153d2b" font-family="Arial, sans-serif" font-size="26" font-weight="700" text-anchor="middle">Product photo coming soon</text>
+</svg>
